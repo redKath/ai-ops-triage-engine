@@ -1,0 +1,36 @@
+{
+  "domain_name": "BINI Operations Desk",
+  "default_escalation_queue": "ops-escalation",
+  "manual_minutes_per_ticket": 6,
+  "categories": [
+    {
+      "name": "concert_ticketing",
+      "queue": "biniverse-ticketing",
+      "default_priority": "high",
+      "keywords": ["biniverse", "ticket", "seat", "soundcheck", "qr", "arena", "concert", "wristband"],
+      "reply_template": "Hi {sender_name}, we received your BINIverse ticketing request ({ticket_id}). Our ticketing desk is checking your seat and QR status and will reply within 2 hours."
+    },
+    {
+      "name": "merch_orders",
+      "queue": "bloom-merch-support",
+      "default_priority": "medium",
+      "keywords": ["merch", "photocard", "lightstick", "hoodie", "pantropiko", "refund", "shipping", "parcel"],
+      "reply_template": "Hi {sender_name}, thanks for reaching out about your BINI merch order ({ticket_id}). Our fulfillment team is reviewing your tracking details and will update you shortly."
+    },
+    {
+      "name": "brand_and_press",
+      "queue": "management-partnerships",
+      "default_priority": "high",
+      "keywords": ["sponsor", "collab", "interview", "press", "media", "endorsement", "booking", "festival"],
+      "reply_template": "Hi {sender_name}, thank you for contacting BINI Management regarding partnerships and press ({ticket_id}). Our bookings lead has received your brief and will follow up within 1 business day."
+    },
+    {
+      "name": "fan_club_membership",
+      "queue": "bloom-community",
+      "default_priority": "low",
+      "keywords": ["bloom", "membership", "fanclub", "livestream", "welcome kit", "exclusive"],
+      "reply_template": "Hi {sender_name}, welcome to the Bloom community desk ({ticket_id})! Our community moderators are checking your membership perk details now."
+    }
+  ],
+  "urgent_keywords": ["urgent", "today", "gates open", "double charged", "fraud", "missing pass", "emergency"]
+}

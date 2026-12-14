@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BINI Operations Desk — Triage Engine</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-row">
+        <h1 id="domain-title">BINI Operations Desk</h1>
+        <span class="config-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="config-label">config/bini_rules.json</span>
+        </span>
+      </div>
+      <p class="subtitle">Triage Engine</p>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="segmented" role="tablist" aria-label="Filter tickets">
+        <button type="button" class="seg-btn is-active" data-filter="all" role="tab" aria-selected="true">
+          <span>All</span><span class="seg-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="seg-btn" data-filter="urgent" role="tab" aria-selected="false">
+          <span>Urgent</span><span class="seg-count" id="count-urgent">0</span>
+        </button>
+        <button type="button" class="seg-btn" data-filter="high" role="tab" aria-selected="false">
+          <span>High</span><span class="seg-count" id="count-high">0</span>
+        </button>
+        <button type="button" class="seg-btn" data-filter="escalated" role="tab" aria-selected="false">
+          <span>Escalated</span><span class="seg-count" id="count-escalated">0</span>
+        </button>
+      </div>
+
+      <label class="upload-btn" for="report-file">
+        <span class="upload-icon" aria-hidden="true">&#8593;</span>
+        <span>Load report.json</span>
+      </label>
+      <input id="report-file" type="file" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <p id="status-banner" class="banner" role="status" hidden></p>
+
+    <section class="kpi-ledger" aria-label="Run metrics">
+      <article class="kpi-cell">
+        <span class="kpi-label">Total Tickets</span>
+        <strong class="kpi-value" id="kpi-total">0</strong>
+        <span class="kpi-sub">Active in triage queue</span>
+      </article>
+      <article class="kpi-cell">
+        <span class="kpi-label">Auto-Routed</span>
+        <strong class="kpi-value" id="kpi-routed">0 (0%)</strong>
+        <span class="kpi-sub">Confidence threshold &ge; 60%</span>
+      </article>
+      <article class="kpi-cell">
+        <span class="kpi-label">Escalated</span>
+        <strong class="kpi-value" id="kpi-escalated">0</strong>
+        <span class="kpi-sub">Manual review required</span>
+      </article>
+      <article class="kpi-cell">
+        <span class="kpi-label">Time Saved</span>
+        <strong class="kpi-value" id="kpi-minutes">0 min</strong>
+        <span class="kpi-sub" id="kpi-avg">6 min avg per routed ticket</span>
+      </article>
+    </section>
+
+    <section class="workbench">
+      <div class="panel queue-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Priority</th>
+                <th>Queue</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th class="col-num">Conf.</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel inspector-panel" id="inspector" aria-label="Selected ticket inspector">
+        <div class="inspector-empty" id="inspector-empty">
+          Select a ticket from the queue to inspect its classification reasoning, drafted reply, and audit trail.
+        </div>
+
+        <div class="inspector-content" id="inspector-content" hidden>
+          <div class="inspector-head">
+            <div class="inspector-id-group">
+              <span class="mono-id" id="ins-id"></span>
+              <span id="ins-priority-slot"></span>
+              <span id="ins-status-slot"></span>
+            </div>
+            <div class="inspector-actions">
+              <button type="button" class="action-btn" id="btn-copy-json">Copy JSON</button>
+              <button type="button" class="action-btn" id="btn-resolve">Resolve</button>
+            </div>
+          </div>
+
+          <h2 class="inspector-subject" id="ins-subject"></h2>
+
+          <div class="inspector-tags">
+            <span class="queue-chip" id="ins-queue"></span>
+            <span class="sender-meta" id="ins-sender"></span>
+          </div>
+
+          <section class="detail-card">
+            <h3 class="detail-title">Classification Reasoning</h3>
+            <p class="detail-body" id="ins-reason"></p>
+          </section>
+
+          <section class="detail-card">
+            <div class="detail-head">
+              <h3 class="detail-title">Drafted Customer Reply</h3>
+              <button type="button" class="copy-btn" id="btn-copy-reply">Copy Reply</button>
+            </div>
+            <p class="detail-body reply-text" id="ins-reply"></p>
+          </section>
+
+          <section class="audit-section">
+            <h3 class="detail-title">Audit Metadata</h3>
+            <dl class="audit-list">
+              <div class="audit-row">
+                <dt>Provider</dt>
+                <dd class="mono" id="ins-provider"></dd>
+              </div>
+              <div class="audit-row">
+                <dt>Confidence</dt>
+                <dd class="conf-cell">
+                  <span class="mono" id="ins-conf-text"></span>
+                  <span class="conf-track" aria-hidden="true">
+                    <span class="conf-fill" id="ins-conf-bar"></span>
+                  </span>
+                </dd>
+              </div>
+              <div class="audit-row">
+                <dt>Processed</dt>
+                <dd class="mono" id="ins-processed"></dd>
+              </div>
+              <div class="audit-row">
+                <dt>Category</dt>
+                <dd class="mono" id="ins-category"></dd>
+              </div>
+              <div class="audit-row">
+                <dt>Channel</dt>
+                <dd class="mono" id="ins-channel"></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

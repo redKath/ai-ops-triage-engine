@@ -1,0 +1,74 @@
+[
+  {
+    "ticket_id": "BINI-1001",
+    "sender_name": "Mikaela Santos",
+    "sender_email": "mikaela.santos@example.com",
+    "subject": "URGENT: BINIverse Araneta soundcheck QR code missing — gates open today",
+    "body": "Hi team, my VIP soundcheck ticket for BINIverse tonight still has no QR code in my email and gates open in 3 hours. Order ref #BV-8821.",
+    "channel": "email",
+    "received_at": "2026-12-14T08:15:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1002",
+    "sender_name": "Paolo Reyes",
+    "sender_email": "paolo.reyes@example.com",
+    "subject": "Pantropiko hoodie + Maloi photocard parcel stuck in transit",
+    "body": "Hello! I ordered the Pantropiko hoodie and lightstick bundle two weeks ago. Tracking has not moved since Cebu hub. Can I get a shipping update?",
+    "channel": "web_form",
+    "received_at": "2026-12-14T08:40:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1003",
+    "sender_name": "Claire Tan (BrandComms PH)",
+    "sender_email": "claire.tan@brandcomms.example.com",
+    "subject": "Q1 2027 beverage endorsement & Cherry On Top campaign collab",
+    "body": "Good morning BINI Management, we represent a regional beverage brand interested in a Q1 endorsement and festival sponsorship package with Aiah, Colet, Maloi, Gwen, Stacey, Mikha, Jhoanna, and Sheena.",
+    "channel": "email",
+    "received_at": "2026-12-14T09:05:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1004",
+    "sender_name": "Trisha Lim",
+    "sender_email": "trisha.lim@example.com",
+    "subject": "Double charged for Bloom lightstick merch order",
+    "body": "My card was double charged PHP 3,200 when checking out the official lightstick on the merch store. Please process a refund for the duplicate charge.",
+    "channel": "support_chat",
+    "received_at": "2026-12-14T09:22:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1005",
+    "sender_name": "Jules Mendoza",
+    "sender_email": "jules.mendoza@example.com",
+    "subject": "Exclusive Bloom membership livestream link not loading",
+    "body": "Hi! I renewed my official Bloom fanclub membership yesterday but the exclusive livestream replay for Karera behind-the-scenes says access denied.",
+    "channel": "web_form",
+    "received_at": "2026-12-14T09:50:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1006",
+    "sender_name": "Hannah Cruz (MusicBeat Asia)",
+    "sender_email": "hannah@musicbeat.example.com",
+    "subject": "Press interview request for Salamin Salamin anniversary feature",
+    "body": "Hi! MusicBeat Asia would love to schedule a 20-minute media interview with Jhoanna and Mikha for our P-pop global tour feature next week.",
+    "channel": "email",
+    "received_at": "2026-12-14T10:10:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1007",
+    "sender_name": "Marco Villanueva",
+    "sender_email": "marco.v@example.com",
+    "subject": "Quick question about something unrelated",
+    "body": "Hello, I was wondering if you know the weather forecast in Baguio this weekend?",
+    "channel": "web_form",
+    "received_at": "2026-12-14T10:30:00+08:00"
+  },
+  {
+    "ticket_id": "BINI-1008",
+    "sender_name": "Bea Navarro",
+    "sender_email": "bea.navarro@example.com",
+    "subject": "Seat transfer request for BINIverse Day 2 concert",
+    "body": "Hi! Can I transfer my BINIverse Upper Box ticket seat to my sister? Both of us are registered Bloom members.",
+    "channel": "support_chat",
+    "received_at": "2026-12-14T10:45:00+08:00"
+  }
+]
